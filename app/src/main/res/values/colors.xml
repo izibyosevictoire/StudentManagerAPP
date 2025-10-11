@@ -1,0 +1,7 @@
+<resources>
+    <!-- Primary app colors -->
+    <color name="primary_green">#4CAF50</color>
+    <color name="dark_green">#2E7D32</color>
+    <color name="white">#FFFFFF</color>
+    <color name="cardview_light_background">#F5F5F5</color>
+</resources>
