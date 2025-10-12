@@ -9,22 +9,29 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.StudentManagerApp">
-
-        <!-- Launcher Activity -->
+        <activity android:name=".FaculityListActivity" android:exported="false" />
+        <activity android:name=".AddFaculityActivity" android:exported="false" />
         <activity
             android:name=".LoginScreen"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
+
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-        </activity>
-
-        <!-- Other Activities -->
-        <activity android:name=".SignUpScreen" android:exported="false" />
-        <activity android:name=".UserDetailsScreen" android:exported="false" />
-        <activity android:name=".UserListActivity" android:exported="false" />
-        <activity android:name=".StatisticsActivity" android:exported="false" />
-
+        </activity> <!-- Other Activities -->
+        <activity
+            android:name=".SignUpScreen"
+            android:exported="false" />
+        <activity
+            android:name=".UserDetailsScreen"
+            android:exported="false" />
+        <activity
+            android:name=".UserListActivity"
+            android:exported="false" />
+        <activity
+            android:name=".StatisticsActivity"
+            android:exported="false" />
     </application>
+
 </manifest>
