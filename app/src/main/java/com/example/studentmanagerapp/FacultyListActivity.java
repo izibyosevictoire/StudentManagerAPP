@@ -1,24 +1,25 @@
 package com.example.studentmanagerapp;
 
 import android.content.Intent;
-import android.database.Cursor;
-import android.database.sqlite.SQLiteDatabase;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.widget.ArrayAdapter;
-import android.widget.Button;
 import android.widget.ListView;
-
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.example.studentmanagerapp.dao.FacultyDAO;
+import com.example.studentmanagerapp.model.Faculty;
+
 import java.util.ArrayList;
+import java.util.List;
 
-public class FaculityListActivity extends AppCompatActivity {
+public class FacultyListActivity extends AppCompatActivity {
 
-    private DBHelper dbHelper;
     private ListView listViewFaculties;
-    private Button btnAddFaculty;
     private ArrayAdapter<String> adapter;
     private ArrayList<String> facultyList;
+    private FacultyDAO facultyDAO;
+    private SharedPreferences sharedPreferences;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -30,15 +31,25 @@ public class FaculityListActivity extends AppCompatActivity {
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         }
 
-        dbHelper = new DBHelper(this);
+        sharedPreferences = getSharedPreferences("UserPrefs", MODE_PRIVATE);
+
         listViewFaculties = findViewById(R.id.listViewFaculties);
-        btnAddFaculty = findViewById(R.id.btnAddFaculty);
         facultyList = new ArrayList<>();
+        facultyDAO = new FacultyDAO(new DBHelper(this));
 
         loadFaculties();
 
-        btnAddFaculty.setOnClickListener(v -> {
-            startActivity(new Intent(FaculityListActivity.this, AddFaculityActivity.class));
+        // Click to view students in that faculty
+        listViewFaculties.setOnItemClickListener((parent, view, position, id) -> {
+            Faculty selectedFaculty = facultyDAO.getAllFaculties().get(position);
+            Intent intent = new Intent(FacultyListActivity.this, UserListActivity.class);
+            intent.putExtra("faculty_id", selectedFaculty.getFacultyId());
+            intent.putExtra("faculty_name", selectedFaculty.getFacultyName());
+            startActivity(intent);
+        });
+
+        findViewById(R.id.btnAddFaculty).setOnClickListener(v -> {
+            startActivity(new Intent(FacultyListActivity.this, AddFacultyActivity.class));
         });
     }
 
@@ -50,16 +61,11 @@ public class FaculityListActivity extends AppCompatActivity {
 
     private void loadFaculties() {
         facultyList.clear();
-        SQLiteDatabase db = dbHelper.getReadableDatabase();
-        Cursor cursor = db.rawQuery("SELECT faculty_name, dean_name FROM faculties", null);
-
-        while (cursor.moveToNext()) {
-            String name = cursor.getString(0);
-            String dean = cursor.getString(1);
-            facultyList.add(name + " (Dean: " + dean + ")");
+        List<Faculty> faculties = facultyDAO.getAllFaculties();
+        for (Faculty f : faculties) {
+            facultyList.add(f.getFacultyName() + " (Dean: " + f.getDeanName() + ")");
         }
 
-        cursor.close();
         adapter = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, facultyList);
         listViewFaculties.setAdapter(adapter);
     }

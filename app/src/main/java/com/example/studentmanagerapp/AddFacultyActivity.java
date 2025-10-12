@@ -1,19 +1,20 @@
 package com.example.studentmanagerapp;
 
-import android.content.ContentValues;
-import android.database.sqlite.SQLiteDatabase;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
-
 import androidx.appcompat.app.AppCompatActivity;
 
-public class AddFaculityActivity extends AppCompatActivity {
+import com.example.studentmanagerapp.dao.FacultyDAO;
+
+public class AddFacultyActivity extends AppCompatActivity {
 
     private EditText etFacultyName, etDeanName;
     private Button btnSave;
-    private DBHelper dbHelper;
+    private FacultyDAO facultyDAO;
+    private SharedPreferences sharedPreferences;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -25,10 +26,12 @@ public class AddFaculityActivity extends AppCompatActivity {
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         }
 
+        sharedPreferences = getSharedPreferences("UserPrefs", MODE_PRIVATE);
+
         etFacultyName = findViewById(R.id.etFacultyName);
         etDeanName = findViewById(R.id.etDeanName);
         btnSave = findViewById(R.id.btnSaveFaculty);
-        dbHelper = new DBHelper(this);
+        facultyDAO = new FacultyDAO(new DBHelper(this));
 
         btnSave.setOnClickListener(v -> saveFaculty());
     }
@@ -42,13 +45,9 @@ public class AddFaculityActivity extends AppCompatActivity {
             return;
         }
 
-        SQLiteDatabase db = dbHelper.getWritableDatabase();
-        ContentValues values = new ContentValues();
-        values.put("faculty_name", facultyName);
-        values.put("dean_name", deanName);
-        values.put("created_by", 1); // Demo user_id (replace with logged-in user later)
+        int loggedInUserId = sharedPreferences.getInt("logged_in_user_id", 1);
 
-        long result = db.insert("faculties", null, values);
+        long result = facultyDAO.insertFaculty(facultyName, deanName, loggedInUserId);
         if (result != -1) {
             Toast.makeText(this, "Faculty added successfully", Toast.LENGTH_SHORT).show();
             finish();
