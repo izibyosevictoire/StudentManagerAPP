@@ -12,7 +12,7 @@
         android:gravity="center_horizontal">
 
         <TextView
-            android:id="@+id/tvTotalUsers"
+            android:id="@+id/lblTotalUsers"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Total Users: 0"
@@ -21,23 +21,23 @@
             android:layout_marginBottom="16dp"/>
 
         <TextView
-            android:id="@+id/tvMaleCount"
+            android:id="@+id/lblMaleUsers"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Male: 0"
+            android:text="Male Users: 0"
             android:textSize="18sp"
             android:layout_marginBottom="12dp"/>
 
         <TextView
-            android:id="@+id/tvFemaleCount"
+            android:id="@+id/lblFemaleUsers"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Female: 0"
+            android:text="Female Users: 0"
             android:textSize="18sp"
             android:layout_marginBottom="12dp"/>
 
         <TextView
-            android:id="@+id/tvMostCommonHobby"
+            android:id="@+id/lblMostCommonHobby"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Most Common Hobby: N/A"
@@ -52,7 +52,5 @@
             android:layout_margin="8dp"
             android:backgroundTint="@android:color/holo_green_dark"
             android:textColor="@android:color/white"/>
-
-
     </LinearLayout>
 </ScrollView>
