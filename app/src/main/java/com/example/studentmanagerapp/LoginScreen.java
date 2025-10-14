@@ -1,26 +1,22 @@
 package com.example.studentmanagerapp;
 
-
 import android.content.Intent;
 import android.content.SharedPreferences;
-import android.graphics.Color;
-import android.net.Uri;
 import android.os.Bundle;
 import android.text.TextUtils;
-import android.view.View;
 import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.EditText;
-import android.widget.LinearLayout;
 import android.widget.Switch;
 import android.widget.TextView;
+import android.widget.LinearLayout;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 
-import java.util.HashSet;
-import java.util.Set;
+import com.example.studentmanagerapp.dao.UserDAO;
+import com.example.studentmanagerapp.model.User;
 
 public class LoginScreen extends AppCompatActivity {
 
@@ -28,8 +24,8 @@ public class LoginScreen extends AppCompatActivity {
     private Button btnLogin, btnGoToSignUp, btnViewAllUsers;
     private CheckBox chkRememberMe;
     private Switch switchNightMode;
-    private TextView lblLogin, lblHeader, lblVisitAUCA;
     private LinearLayout mainLayout, headerLayout;
+    private TextView lblLogin, lblHeader, lblVisitAUCA;
     private SharedPreferences sharedPreferences;
     private boolean isNightMode = false;
 
@@ -39,17 +35,9 @@ public class LoginScreen extends AppCompatActivity {
         setContentView(R.layout.activity_login_screen);
 
         sharedPreferences = getSharedPreferences("UserPrefs", MODE_PRIVATE);
-
-        // Initialize UI
         initializeViews();
-
-        // Load saved preferences
         loadSavedPreferences();
-
-        // Load remembered credentials
         loadRememberedCredentials();
-
-        // Set click listeners
         setClickListeners();
     }
 
@@ -70,18 +58,10 @@ public class LoginScreen extends AppCompatActivity {
 
     private void setClickListeners() {
         btnLogin.setOnClickListener(v -> handleLogin());
-
-        btnGoToSignUp.setOnClickListener(v -> {
-            Intent intent = new Intent(LoginScreen.this, SignUpScreen.class);
-            startActivity(intent);
-        });
-
-        btnViewAllUsers.setOnClickListener(v -> {
-            Intent intent = new Intent(LoginScreen.this, UserListActivity.class);
-            startActivity(intent);
-        });
-
-        lblVisitAUCA.setOnClickListener(v -> openAUCAWebsite());
+        btnGoToSignUp.setOnClickListener(v ->
+                startActivity(new Intent(LoginScreen.this, SignUpScreen.class)));
+        btnViewAllUsers.setOnClickListener(v ->
+                startActivity(new Intent(LoginScreen.this, UserListActivity.class)));
 
         switchNightMode.setOnCheckedChangeListener((buttonView, isChecked) -> {
             isNightMode = isChecked;
@@ -99,38 +79,31 @@ public class LoginScreen extends AppCompatActivity {
             return;
         }
 
-        Set<String> users = sharedPreferences.getStringSet("registered_users", new HashSet<>());
-        if (!users.contains(username)) {
-            showAlert("User not found!");
+        UserDAO userDAO = new UserDAO(this);
+        User user = userDAO.validateLogin(username, password);
+
+        if (user == null) {
+            showAlert("Invalid username or password!");
             return;
         }
 
-        String storedPassword = sharedPreferences.getString(username + "_password", "");
-        if (!password.equals(storedPassword)) {
-            showAlert("Incorrect password!");
-            return;
-        }
+        // Save session info
+        SharedPreferences.Editor editor = sharedPreferences.edit();
+        editor.putInt("logged_in_user_id", user.getUserId());
+        editor.putString("logged_in_username", user.getUsername());
+        editor.apply();
 
         handleRememberMe(username, password);
+        showAlert("Login successful!");
 
-        // Redirect to UserDetailsScreen with all info
         Intent intent = new Intent(LoginScreen.this, UserDetailsScreen.class);
-        intent.putExtra("username", username);
-        intent.putExtra("fullname", sharedPreferences.getString(username + "_fullname", "N/A"));
-        intent.putExtra("email", sharedPreferences.getString(username + "_email", "N/A"));
-        intent.putExtra("phone", sharedPreferences.getString(username + "_phone", "N/A"));
-        intent.putExtra("password", sharedPreferences.getString(username + "_password", "N/A"));
-        intent.putExtra("gender", sharedPreferences.getString(username + "_gender", "N/A"));
-        intent.putExtra("hobbies", sharedPreferences.getString(username + "_hobbies", "N/A"));
-
+        intent.putExtra("userId", user.getUserId());
         startActivity(intent);
         finish();
     }
 
-
     private void handleRememberMe(String username, String password) {
         SharedPreferences.Editor editor = sharedPreferences.edit();
-
         if (chkRememberMe.isChecked()) {
             editor.putBoolean("remember_me", true);
             editor.putString("remembered_username", username);
@@ -140,33 +113,16 @@ public class LoginScreen extends AppCompatActivity {
             editor.remove("remembered_username");
             editor.remove("remembered_password");
         }
-
         editor.apply();
     }
 
     private void applyTheme(boolean nightMode) {
         if (nightMode) {
-            mainLayout.setBackgroundColor(Color.BLACK);
+            mainLayout.setBackgroundColor(0xFF000000);
             headerLayout.setBackgroundColor(ContextCompat.getColor(this, R.color.dark_green));
-            lblHeader.setTextColor(Color.WHITE);
-            lblLogin.setTextColor(Color.WHITE);
-            txtLoginUsername.setTextColor(Color.WHITE);
-            txtLoginUsername.setHintTextColor(Color.GRAY);
-            txtLoginPassword.setTextColor(Color.WHITE);
-            txtLoginPassword.setHintTextColor(Color.GRAY);
-            chkRememberMe.setTextColor(Color.WHITE);
-            lblVisitAUCA.setTextColor(Color.CYAN);
         } else {
             mainLayout.setBackgroundColor(ContextCompat.getColor(this, R.color.cardview_light_background));
             headerLayout.setBackgroundColor(ContextCompat.getColor(this, R.color.primary_green));
-            lblHeader.setTextColor(Color.BLACK);
-            lblLogin.setTextColor(Color.BLACK);
-            txtLoginUsername.setTextColor(Color.BLACK);
-            txtLoginUsername.setHintTextColor(Color.GRAY);
-            txtLoginPassword.setTextColor(Color.BLACK);
-            txtLoginPassword.setHintTextColor(Color.GRAY);
-            chkRememberMe.setTextColor(Color.BLACK);
-            lblVisitAUCA.setTextColor(Color.parseColor("#2196F3"));
         }
     }
 
@@ -185,20 +141,9 @@ public class LoginScreen extends AppCompatActivity {
     private void loadRememberedCredentials() {
         boolean rememberMe = sharedPreferences.getBoolean("remember_me", false);
         if (rememberMe) {
-            String rememberedUsername = sharedPreferences.getString("remembered_username", "");
-            String rememberedPassword = sharedPreferences.getString("remembered_password", "");
-            txtLoginUsername.setText(rememberedUsername);
-            txtLoginPassword.setText(rememberedPassword);
+            txtLoginUsername.setText(sharedPreferences.getString("remembered_username", ""));
+            txtLoginPassword.setText(sharedPreferences.getString("remembered_password", ""));
             chkRememberMe.setChecked(true);
-        }
-    }
-
-    private void openAUCAWebsite() {
-        Intent aucaIntent = new Intent(Intent.ACTION_VIEW, Uri.parse("https://www.auca.ac.rw"));
-        try {
-            startActivity(aucaIntent);
-        } catch (android.content.ActivityNotFoundException ex) {
-            showAlert("No web browser installed");
         }
     }
 
