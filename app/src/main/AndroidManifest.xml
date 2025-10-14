@@ -9,8 +9,8 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.StudentManagerApp">
-        <activity android:name=".FaculityListActivity" android:exported="false" />
-        <activity android:name=".AddFaculityActivity" android:exported="false" />
+        <activity android:name=".FacultyListActivity" android:exported="false" />
+        <activity android:name=".AddFacultyActivity" android:exported="false" />
         <activity
             android:name=".LoginScreen"
             android:exported="true">
