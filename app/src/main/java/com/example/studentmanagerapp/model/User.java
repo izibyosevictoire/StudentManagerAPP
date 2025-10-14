@@ -1,9 +1,9 @@
 package com.example.studentmanagerapp.model;
 
-
 import java.io.Serializable;
 
 public class User implements Serializable {
+    private int userId;
     private String username;
     private String fullname;
     private String email;
@@ -11,9 +11,10 @@ public class User implements Serializable {
     private String password;
     private String gender;
     private String hobbies;
+    private String faculty;
 
-    public User(String username, String fullname, String email, String phone,
-                String password, String gender, String hobbies) {
+    public User(int userId, String username, String fullname, String email, String phone, String password, String gender, String hobbies, String faculty) {
+        this.userId = userId;
         this.username = username;
         this.fullname = fullname;
         this.email = email;
@@ -21,75 +22,94 @@ public class User implements Serializable {
         this.password = password;
         this.gender = gender;
         this.hobbies = hobbies;
+        this.faculty = faculty;
     }
 
-    // Getters
+    public User(String username, String fullname, String email, String phone, String password, String gender, String hobbies, String faculty) {
+        this.username = username;
+        this.fullname = fullname;
+        this.email = email;
+        this.phone = phone;
+        this.password = password;
+        this.gender = gender;
+        this.hobbies = hobbies;
+        this.faculty = faculty;
+    }
+
     public String getUsername() {
         return username;
+    }
+
+    public void setUsername(String username) {
+        this.username = username;
+    }
+
+    public int getUserId() {
+        return userId;
+    }
+
+    public void setUserId(int userId) {
+        this.userId = userId;
     }
 
     public String getFullname() {
         return fullname;
     }
 
-    public String getEmail() {
-        return email;
-    }
-
-    public String getPhone() {
-        return phone;
-    }
-
-    public String getPassword() {
-        return password;
-    }
-
-    public String getGender() {
-        return gender;
-    }
-
-    public String getHobbies() {
-        return hobbies;
-    }
-
-    // Setters
-    public void setUsername(String username) {
-        this.username = username;
-    }
-
     public void setFullname(String fullname) {
         this.fullname = fullname;
+    }
+
+    public String getEmail() {
+        return email;
     }
 
     public void setEmail(String email) {
         this.email = email;
     }
 
+    public String getPhone() {
+        return phone;
+    }
+
     public void setPhone(String phone) {
         this.phone = phone;
+    }
+
+    public String getPassword() {
+        return password;
     }
 
     public void setPassword(String password) {
         this.password = password;
     }
 
+    public String getGender() {
+        return gender;
+    }
+
     public void setGender(String gender) {
         this.gender = gender;
+    }
+
+    public String getHobbies() {
+        return hobbies;
     }
 
     public void setHobbies(String hobbies) {
         this.hobbies = hobbies;
     }
 
+    public String getFaculty() {
+        return faculty;
+    }
+
+    public void setFaculty(String faculty) {
+        this.faculty = faculty;
+    }
+
     @Override
     public String toString() {
-        return "User{" +
-                "username='" + username + '\'' +
-                ", fullname='" + fullname + '\'' +
-                ", email='" + email + '\'' +
-                ", phone='" + phone + '\'' +
-                ", gender='" + gender + '\'' +
-                ", hobbies='" + hobbies + '\'' +
-                '}';
+        return fullname + " (" + username + ")";
     }
 }
