@@ -1,4 +1,3 @@
-
 package com.example.studentmanagerapp;
 
 import android.content.Context;
@@ -9,7 +8,7 @@ import android.util.Log;
 public class DBHelper extends SQLiteOpenHelper {
 
     private static final String DATABASE_NAME = "student_manager.db";
-    private static final int DATABASE_VERSION = 1;
+    private static final int DATABASE_VERSION = 2; // increment version
 
     public DBHelper(Context context) {
         super(context, DATABASE_NAME, null, DATABASE_VERSION);
@@ -18,14 +17,19 @@ public class DBHelper extends SQLiteOpenHelper {
     @Override
     public void onCreate(SQLiteDatabase db) {
         try {
-            // USERS TABLE
+            // USERS TABLE (matches UserDAO)
             db.execSQL("CREATE TABLE users (" +
                     "user_id INTEGER PRIMARY KEY AUTOINCREMENT, " +
                     "username TEXT NOT NULL, " +
+                    "fullname TEXT, " +
                     "email TEXT NOT NULL, " +
-                    "password TEXT NOT NULL)");
+                    "phone TEXT, " +
+                    "password TEXT NOT NULL, " +
+                    "gender TEXT, " +
+                    "hobbies TEXT, " +
+                    "faculty TEXT)");
 
-            // FACULTY TABLE
+            // FACULTIES TABLE
             db.execSQL("CREATE TABLE faculties (" +
                     "faculty_id INTEGER PRIMARY KEY AUTOINCREMENT, " +
                     "faculty_name TEXT NOT NULL, " +
@@ -52,7 +56,7 @@ public class DBHelper extends SQLiteOpenHelper {
                     "FOREIGN KEY(faculty_id) REFERENCES faculties(faculty_id), " +
                     "FOREIGN KEY(created_by) REFERENCES users(user_id))");
 
-            // ENROLLMENTS TABLE (Many-to-Many)
+            // ENROLLMENTS TABLE
             db.execSQL("CREATE TABLE enrollments (" +
                     "enrollment_id INTEGER PRIMARY KEY AUTOINCREMENT, " +
                     "student_id INTEGER NOT NULL, " +
@@ -78,5 +82,4 @@ public class DBHelper extends SQLiteOpenHelper {
         db.execSQL("DROP TABLE IF EXISTS users");
         onCreate(db);
     }
-
 }
