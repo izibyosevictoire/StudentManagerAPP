@@ -4,11 +4,13 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.util.Patterns;
+import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.RadioButton;
 import android.widget.RadioGroup;
+import android.widget.Spinner;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -22,6 +24,7 @@ public class SignUpScreen extends AppCompatActivity {
     private RadioGroup radioGroupGender;
     private RadioButton rbMale, rbFemale;
     private CheckBox chkMusic, chkSports, chkReading, chkGaming;
+    private Spinner spnFaculty; // 🆕 Faculty dropdown
     private Button btnRegister, btnBackToLogin;
 
     @Override
@@ -54,6 +57,16 @@ public class SignUpScreen extends AppCompatActivity {
         chkGaming = findViewById(R.id.chkGaming);
         btnRegister = findViewById(R.id.btnRegister);
         btnBackToLogin = findViewById(R.id.btnBackToLogin);
+        spnFaculty = findViewById(R.id.spnFaculty);
+
+        // Populate faculty dropdown
+        ArrayAdapter<String> facultyAdapter = new ArrayAdapter<>(
+                this,
+                android.R.layout.simple_spinner_item,
+                new String[]{"ICT", "Business", "Education", "Theology"}
+        );
+        facultyAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        spnFaculty.setAdapter(facultyAdapter);
     }
 
     private void handleRegistration() {
@@ -63,6 +76,7 @@ public class SignUpScreen extends AppCompatActivity {
         String phone = txtPhone.getText().toString().trim();
         String password = txtPassword.getText().toString().trim();
         String confirmPassword = txtConfirmPassword.getText().toString().trim();
+        String faculty = spnFaculty.getSelectedItem().toString(); // 🆕
 
         if (TextUtils.isEmpty(name)) { showAlert("Full name required!"); return; }
         if (TextUtils.isEmpty(username)) { showAlert("Username required!"); return; }
@@ -72,13 +86,13 @@ public class SignUpScreen extends AppCompatActivity {
         if (!password.equals(confirmPassword)) { showAlert("Passwords do not match!"); return; }
         if (radioGroupGender.getCheckedRadioButtonId() == -1) { showAlert("Select gender!"); return; }
 
-        String gender = ((RadioButton)findViewById(radioGroupGender.getCheckedRadioButtonId())).getText().toString();
+        String gender = ((RadioButton) findViewById(radioGroupGender.getCheckedRadioButtonId())).getText().toString();
 
         StringBuilder hobbies = new StringBuilder();
         if (chkMusic.isChecked()) hobbies.append("Music");
-        if (chkSports.isChecked()) { if (hobbies.length()>0) hobbies.append(", "); hobbies.append("Sports"); }
-        if (chkReading.isChecked()) { if (hobbies.length()>0) hobbies.append(", "); hobbies.append("Reading"); }
-        if (chkGaming.isChecked()) { if (hobbies.length()>0) hobbies.append(", "); hobbies.append("Gaming"); }
+        if (chkSports.isChecked()) { if (hobbies.length() > 0) hobbies.append(", "); hobbies.append("Sports"); }
+        if (chkReading.isChecked()) { if (hobbies.length() > 0) hobbies.append(", "); hobbies.append("Reading"); }
+        if (chkGaming.isChecked()) { if (hobbies.length() > 0) hobbies.append(", "); hobbies.append("Gaming"); }
 
         UserDAO userDAO = new UserDAO(this);
         if (userDAO.getUserByUsername(username) != null) {
@@ -86,9 +100,10 @@ public class SignUpScreen extends AppCompatActivity {
             return;
         }
 
-        User user = new User(username, name, email, phone, password, gender, hobbies.toString(), null);
-        long id = userDAO.insertUser(user);
+        // 🆕 Use new constructor with faculty + createdBy = null for now
+        User user = new User(username, name, email, phone, password, gender, hobbies.toString(), faculty, null);
 
+        long id = userDAO.insertUser(user);
 
         if (id != -1) {
             showAlert("Registration successful!");
