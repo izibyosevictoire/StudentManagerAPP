@@ -35,6 +35,19 @@ public class UserDetailsScreen extends AppCompatActivity {
             finish();
         });
 
+        Button btnViewAllUsers = findViewById(R.id.btnViewAllUsers);
+        btnViewAllUsers.setOnClickListener(v -> {
+            Intent intent = new Intent(UserDetailsScreen.this, UserListActivity.class);
+            startActivity(intent);
+        });
+
+        Button btnBackToStudents = findViewById(R.id.btnBackToStudents);
+        btnBackToStudents.setOnClickListener(v -> {
+            Intent i = new Intent(UserDetailsScreen.this, StudentListActivity.class);
+            startActivity(i);
+            finish();
+        });
+
         int userId = getIntent().getIntExtra("userId", -1);
         if (userId != -1) loadUserDetails(userId);
         else Toast.makeText(this, "User not found!", Toast.LENGTH_SHORT).show();
@@ -47,7 +60,7 @@ public class UserDetailsScreen extends AppCompatActivity {
 
         if (user != null) {
             lblUsername.setText(user.getUsername());
-            lblFullname.setText(user.getFullname());
+            lblFullname.setText(user.getName());
             lblEmail.setText(user.getEmail());
             lblPhone.setText(user.getPhone());
             lblGender.setText(user.getGender());
