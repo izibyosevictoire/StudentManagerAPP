@@ -12,11 +12,21 @@
         android:id="@+id/lblTotalUsers"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Total Users: 0"
-        android:textSize="18sp"
+        android:text="All Registered Users"
+        android:textSize="20sp"
         android:textColor="@android:color/black"
         android:layout_gravity="center_horizontal"
-        android:paddingBottom="8dp" />
+        android:paddingBottom="12dp"
+        android:textStyle="bold" />
+
+    <EditText
+        android:id="@+id/edtSearchUser"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Search users"
+        android:drawableStart="@android:drawable/ic_menu_search"
+        android:padding="8dp"
+        android:layout_marginBottom="8dp"/>
 
     <!-- List of Users -->
     <ListView
@@ -27,14 +37,13 @@
         android:divider="@android:color/darker_gray"
         android:dividerHeight="1dp" />
 
-    <!-- Buttons at the bottom -->
+    <!-- Buttons -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:gravity="center"
-        android:layout_marginTop="12dp"
-        android:weightSum="2">
+        android:layout_marginTop="12dp">
 
         <Button
             android:id="@+id/btnAddUser"
@@ -55,32 +64,15 @@
             android:backgroundTint="@android:color/holo_red_light"
             android:textColor="@android:color/white"
             android:layout_marginStart="8dp"/>
-        <Button
-            android:id="@+id/btnViewAllUsers"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="View All Users"
-            android:backgroundTint="@android:color/holo_blue_light"
-            android:textColor="@android:color/white"
-            android:layout_marginTop="8dp"/>
-
     </LinearLayout>
-    <LinearLayout
+
+    <!-- Statistics button -->
+    <Button
+        android:id="@+id/btnStatistics"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:gravity="center"
-        android:layout_marginTop="12dp">
-
-        <Button
-            android:id="@+id/btnStatistics"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="View Statistics"
-            android:backgroundTint="@android:color/holo_orange_light"
-            android:textColor="@android:color/white"
-            android:layout_marginTop="8dp"/>
-    </LinearLayout>
-
-
+        android:text="View Statistics"
+        android:backgroundTint="@android:color/holo_orange_light"
+        android:textColor="@android:color/white"
+        android:layout_marginTop="8dp"/>
 </LinearLayout>
