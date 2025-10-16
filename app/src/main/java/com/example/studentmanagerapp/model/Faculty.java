@@ -6,6 +6,8 @@ public class Faculty {
     private String deanName;
     private int createdBy;
 
+    public Faculty() {}
+
     public Faculty(int facultyId, String facultyName, String deanName, int createdBy) {
         this.facultyId = facultyId;
         this.facultyName = facultyName;
@@ -13,8 +15,35 @@ public class Faculty {
         this.createdBy = createdBy;
     }
 
-    public int getFacultyId() { return facultyId; }
-    public String getFacultyName() { return facultyName; }
-    public String getDeanName() { return deanName; }
-    public int getCreatedBy() { return createdBy; }
+    public int getFacultyId() {
+        return facultyId;
+    }
+
+    public void setFacultyId(int facultyId) {
+        this.facultyId = facultyId;
+    }
+
+    public String getFacultyName() {
+        return facultyName;
+    }
+
+    public void setFacultyName(String facultyName) {
+        this.facultyName = facultyName;
+    }
+
+    public String getDeanName() {
+        return deanName;
+    }
+
+    public void setDeanName(String deanName) {
+        this.deanName = deanName;
+    }
+
+    public int getCreatedBy() {
+        return createdBy;
+    }
+
+    public void setCreatedBy(int createdBy) {
+        this.createdBy = createdBy;
+    }
 }
