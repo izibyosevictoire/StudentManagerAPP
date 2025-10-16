@@ -23,7 +23,7 @@ public class UserDAO {
         SQLiteDatabase db = dbHelper.getWritableDatabase();
         ContentValues values = new ContentValues();
         values.put("username", user.getUsername());
-        values.put("fullname", user.getFullname());
+        values.put("fullname", user.getName());
         values.put("email", user.getEmail());
         values.put("phone", user.getPhone());
         values.put("password", user.getPassword());
@@ -127,6 +127,14 @@ public class UserDAO {
         db.close();
         return hobby;
     }
+
+    // Delete user by id
+    public int deleteUser(int userId) {
+        SQLiteDatabase db = dbHelper.getWritableDatabase();
+        int rows = db.delete("users", "user_id=?", new String[]{String.valueOf(userId)});
+        db.close();
+        return rows;
+    }
     // In UserDAO.java
     public User getUserByUsername(String username) {
         SQLiteDatabase db = dbHelper.getReadableDatabase();
@@ -143,6 +151,7 @@ public class UserDAO {
         return user;
     }
 
+
     // Helper: convert Cursor → User
     private User cursorToUser(Cursor cursor) {
         return new User(
@@ -154,7 +163,10 @@ public class UserDAO {
                 cursor.getString(cursor.getColumnIndexOrThrow("password")),
                 cursor.getString(cursor.getColumnIndexOrThrow("gender")),
                 cursor.getString(cursor.getColumnIndexOrThrow("hobbies")),
-                cursor.getString(cursor.getColumnIndexOrThrow("faculty"))
+                cursor.getString(cursor.getColumnIndexOrThrow("faculty")),
+                null
         );
     }
+
+
 }

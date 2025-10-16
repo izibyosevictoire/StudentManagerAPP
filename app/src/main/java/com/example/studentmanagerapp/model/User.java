@@ -1,39 +1,50 @@
 package com.example.studentmanagerapp.model;
 
-import java.io.Serializable;
-
-public class User implements Serializable {
-    private int userId;
+public class User {
+    private int id;
     private String username;
-    private String fullname;
+    private String name;
     private String email;
     private String phone;
     private String password;
     private String gender;
     private String hobbies;
     private String faculty;
+    private String createdBy;
 
-    public User(int userId, String username, String fullname, String email, String phone, String password, String gender, String hobbies, String faculty) {
-        this.userId = userId;
+    public User() {}
+
+    public User(int id, String username, String name, String email, String phone, String password, String gender, String hobbies, String faculty, String createdBy) {
+        this.id = id;
         this.username = username;
-        this.fullname = fullname;
+        this.name = name;
         this.email = email;
         this.phone = phone;
         this.password = password;
         this.gender = gender;
         this.hobbies = hobbies;
         this.faculty = faculty;
+        this.createdBy = createdBy;
     }
 
-    public User(String username, String fullname, String email, String phone, String password, String gender, String hobbies, String faculty) {
+    public User(String username, String name, String email, String phone, String password, String gender, String hobbies, String faculty, String createdBy) {
         this.username = username;
-        this.fullname = fullname;
+        this.name = name;
         this.email = email;
         this.phone = phone;
         this.password = password;
         this.gender = gender;
         this.hobbies = hobbies;
         this.faculty = faculty;
+        this.createdBy = createdBy;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
     }
 
     public String getUsername() {
@@ -44,20 +55,12 @@ public class User implements Serializable {
         this.username = username;
     }
 
-    public int getUserId() {
-        return userId;
+    public String getName() {
+        return name;
     }
 
-    public void setUserId(int userId) {
-        this.userId = userId;
-    }
-
-    public String getFullname() {
-        return fullname;
-    }
-
-    public void setFullname(String fullname) {
-        this.fullname = fullname;
+    public void setName(String name) {
+        this.name = name;
     }
 
     public String getEmail() {
@@ -108,8 +111,11 @@ public class User implements Serializable {
         this.faculty = faculty;
     }
 
-    @Override
-    public String toString() {
-        return fullname + " (" + username + ")";
+    public String getCreatedBy() {
+        return createdBy;
+    }
+
+    public void setCreatedBy(String createdBy) {
+        this.createdBy = createdBy;
     }
 }
