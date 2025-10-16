@@ -2,6 +2,7 @@ package com.example.studentmanagerapp;
 
 import android.os.Bundle;
 import android.widget.TextView;
+import android.widget.Button;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -20,6 +21,11 @@ public class StatisticsActivity extends AppCompatActivity {
         lblMaleUsers = findViewById(R.id.lblMaleUsers);
         lblFemaleUsers = findViewById(R.id.lblFemaleUsers);
         lblMostCommonHobby = findViewById(R.id.lblMostCommonHobby);
+        Button btnBack = findViewById(R.id.btnBack);
+
+        btnBack.setOnClickListener(v -> {
+            finish();
+        });
 
         loadStatistics();
     }
