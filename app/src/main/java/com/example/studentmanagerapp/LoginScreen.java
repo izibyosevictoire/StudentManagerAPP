@@ -2,6 +2,7 @@ package com.example.studentmanagerapp;
 
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.net.Uri;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.widget.Button;
@@ -35,6 +36,7 @@ public class LoginScreen extends AppCompatActivity {
         setContentView(R.layout.activity_login_screen);
 
         sharedPreferences = getSharedPreferences("UserPrefs", MODE_PRIVATE);
+
         initializeViews();
         loadSavedPreferences();
         loadRememberedCredentials();
@@ -58,8 +60,10 @@ public class LoginScreen extends AppCompatActivity {
 
     private void setClickListeners() {
         btnLogin.setOnClickListener(v -> handleLogin());
+
         btnGoToSignUp.setOnClickListener(v ->
                 startActivity(new Intent(LoginScreen.this, SignUpScreen.class)));
+
         btnViewAllUsers.setOnClickListener(v ->
                 startActivity(new Intent(LoginScreen.this, UserListActivity.class)));
 
@@ -67,6 +71,11 @@ public class LoginScreen extends AppCompatActivity {
             isNightMode = isChecked;
             applyTheme(isNightMode);
             saveNightModePreference(isNightMode);
+        });
+
+        lblVisitAUCA.setOnClickListener(v -> {
+            Intent browserIntent = new Intent(Intent.ACTION_VIEW, Uri.parse("https://auca.ac.rw/"));
+            startActivity(browserIntent);
         });
     }
 
@@ -89,15 +98,15 @@ public class LoginScreen extends AppCompatActivity {
 
         // Save session info
         SharedPreferences.Editor editor = sharedPreferences.edit();
-        editor.putInt("logged_in_user_id", user.getUserId());
+        editor.putInt("logged_in_user_id", user.getId());
         editor.putString("logged_in_username", user.getUsername());
         editor.apply();
 
         handleRememberMe(username, password);
         showAlert("Login successful!");
 
-        Intent intent = new Intent(LoginScreen.this, UserDetailsScreen.class);
-        intent.putExtra("userId", user.getUserId());
+        Intent intent = new Intent(LoginScreen.this, StudentListActivity.class);
+        intent.putExtra("user_id", user.getId());
         startActivity(intent);
         finish();
     }
