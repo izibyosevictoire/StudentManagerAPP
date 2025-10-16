@@ -1,0 +1,41 @@
+
+<LinearLayout
+xmlns:android="http://schemas.android.com/apk/res/android"
+android:layout_width="match_parent"
+android:layout_height="match_parent"
+android:orientation="vertical">
+
+<EditText
+    android:id="@+id/edtStudentName"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:hint="Student Name"/>
+
+<Spinner
+    android:id="@+id/spinnerFaculty"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="16dp"/>
+
+<Button
+    android:id="@+id/btnAddFacultyFromStudent"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:text="Add Faculty"
+    android:layout_marginTop="8dp"/>
+
+<Button
+    android:id="@+id/btnBackToStudents"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:text="Back to Students"
+    android:layout_marginTop="8dp"/>
+
+<Button
+    android:id="@+id/btnSaveStudent"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:text="Save Student"
+    android:layout_marginTop="16dp"/>
+
+</LinearLayout>

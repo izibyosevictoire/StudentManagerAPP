@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+        android:id="@+id/txtStudentName"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:text="Name"/>
+
+    <TextView
+        android:id="@+id/txtStudentGender"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="Gender"/>
+
+    <TextView
+        android:id="@+id/txtStudentFaculty"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="Faculty"/>
+
+    <TextView
+        android:id="@+id/txtCreatedBy"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="Created by"/>
+
+    <Button
+        android:id="@+id/btnViewEnrollments"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="View Enrolled Courses"
+        android:layout_marginTop="12dp"/>
+
+    <Button
+        android:id="@+id/btnEnrollCourses"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Enroll in Courses"
+        android:layout_marginTop="8dp"/>
+
+    <Button
+        android:id="@+id/btnBack"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Back"
+        android:layout_marginTop="12dp"/>
+
+</LinearLayout>
+
+

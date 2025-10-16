@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp">
+
+    <EditText
+        android:id="@+id/edtSearchCourse"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Search courses"
+        android:drawableStart="@android:drawable/ic_menu_search"
+        android:padding="8dp"
+        android:layout_marginBottom="8dp"/>
+
+    <!-- List of courses -->
+    <ListView
+        android:id="@+id/listViewCourses"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:divider="@android:color/darker_gray"
+        android:dividerHeight="1dp" />
+
+    <!-- Button to add a new course -->
+    <Button
+        android:id="@+id/btnAddCourse"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Add Course"
+        android:layout_marginTop="8dp"/>
+
+    <Button
+        android:id="@+id/btnBackToStudents"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Back to Students"
+        android:layout_marginTop="8dp"/>
+
+</LinearLayout>
